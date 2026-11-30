@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Адаптивная система — SunAdapt</title>
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div class="shell">
+<div class="pagebg"><nav class="nav"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="#FFC62B"/><g stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round"><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.4 6.4l2.8 2.8M22.8 22.8l2.8 2.8M6.4 25.6l2.8-2.8M22.8 9.2l2.8-2.8"/></g></svg>SunAdapt</a><div class="links"><a href="index.html">Главная</a><a href="index.html#about">О проекте</a><a href="index.html#planet">Планета</a><a href="model.html">Модель</a><a href="sim.html">Симулятор</a><a href="system.html" class="cur">Система</a></div><a class="btn sm" href="sim.html">Симулятор ↗</a><button class="burger" aria-label="Меню">☰</button></nav>
+<div class="page-head wrap"><span class="eyebrow"><i></i>Адаптивная система</span><h1>Как думает трекер</h1>
+<p class="lead">Один цикл работы алгоритма шаг за шагом. Задайте погоду и посмотрите, какое решение он примет.</p></div></div>
+
+<div class="wrap" style="margin-top:24px">
+<div class="card">
+ <div class="flow" id="flow"><div class="st on" data-i="0"><div class="k">Шаг 1</div><h4>Пробуждение</h4></div><div class="st" data-i="1"><div class="k">Шаг 2</div><h4>Положение Солнца</h4></div><div class="st" data-i="2"><div class="k">Шаг 3</div><h4>Оценка неба</h4></div><div class="st" data-i="3"><div class="k">Шаг 4</div><h4>Оптимальный наклон</h4></div><div class="st" data-i="4"><div class="k">Шаг 5</div><h4>Нужен ли поворот?</h4></div><div class="st" data-i="5"><div class="k">Шаг 6</div><h4>Сон</h4></div></div>
+ <div class="grid g12" style="margin-top:20px">
+  <div style="grid-column:span 5" class="ctrls">
+   <div class="f"><span class="lab">Облачность <b id="cV">60 %</b></span><input type="range" id="c" min="0" max="100" value="60"></div>
+   <div class="f"><span class="lab">Время (21 июня, Усть-Каменогорск) <b id="tV">10:00</b></span><input type="range" id="t" min="330" max="1290" value="600"></div>
+   <div class="f"><span class="lab">Текущее положение панели: отклонение от нужного <b id="dV">5°</b></span><input type="range" id="dv" min="0" max="20" value="5"></div>
+   <div class="row"><button class="btn" id="run">▶ Запустить цикл</button><button class="btn ghost" id="stepB">Следующий шаг</button></div>
+  </div>
+  <div style="grid-column:span 7"><div class="term" id="term">Нажмите «Запустить цикл».</div></div>
+ </div>
+</div>
+
+<section style="padding-top:60px"><span class="eyebrow reveal"><i></i>Энергозатраты</span><h2 class="reveal">Когда поворот окупается</h2>
+<div class="grid g12" style="margin-top:26px">
+ <div class="card reveal" style="grid-column:span 7"><div class="top"><h3>Суммарные потери C(ε)</h3><span class="chip gray">формулы (18)–(19)</span></div><div class="chartbox"><canvas id="cEps"></canvas></div></div>
+ <div class="card reveal" style="grid-column:span 5"><p style="margin-top:0">Частые повороты тратят энергию моторов, редкие — свет из-за ошибки наведения. Подвигайте параметры:</p>
+  <div class="ctrls" style="margin-top:16px">
+   <div class="f"><span class="lab">Энергия одного поворота E_m <b id="emV">0,50 Дж</b></span><input type="range" id="em" min="5" max="300" value="50"></div>
+   <div class="f"><span class="lab">Средняя мощность панели P̄ <b id="pbV">2,0 Вт</b></span><input type="range" id="pb" min="5" max="80" value="20"></div></div>
+  <div class="label" style="margin-top:20px">Оптимальный порог</div><div class="big" style="color:var(--sky)">ε′ ≈ <span id="eOut">—</span>°</div>
+  <p>При таком пороге положение достаточно проверять раз в 10–15 минут, а между проверками электроника спит.</p></div>
+</div></section>
+
+<section><div class="reveal"><figure class="ph wide-ph" style=""><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/AMP_Energy_Bhadla_Solar_Power_Plant.jpg/1280px-AMP_Energy_Bhadla_Solar_Power_Plant.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/6/6a/AMP_Energy_Bhadla_Solar_Power_Plant.jpg" alt="Бхадла, Индия — один из крупнейших солнечных парков мира" loading="lazy" onerror="if(this.dataset.orig&&this.src!==this.dataset.orig){this.src=this.dataset.orig}else{this.style.display='none'}"><div class="over"><div><h3>Миллионы панелей уже стоят. Им нужна только умная программа.</h3><p>Даже небольшой прирост выработки без замены оборудования в таком масштабе даёт огромный эффект.</p></div></div><figcaption><span>Бхадла, Индия — один из крупнейших солнечных парков мира</span></figcaption><a class="cr" href="https://commons.wikimedia.org/wiki/File:AMP_Energy_Bhadla_Solar_Power_Plant.jpg" target="_blank" rel="noopener">фото: Wikimedia Commons</a></figure></div></section>
+<section><span class="eyebrow reveal"><i></i>Результаты</span><h2 class="reveal">Что показал расчёт</h2>
+<p class="lead reveal">Моделирование по типичному метеорологическому году PVGIS для Восточного Казахстана (8760 часовых значений), панель 7,9 Вт. Это расчёт, а не натурный эксперимент.</p>
+<div class="grid g4" style="margin-top:26px">
+ <div class="card sunc reveal"><div class="label">Слежение / неподвижная</div><div class="big" data-count="37.7" data-pre="+" data-suf="%">0</div><p>за год</p></div>
+ <div class="card skyc reveal"><div class="label">Адаптивный наклон</div><div class="big" data-count="0.5" data-pre="+" data-suf="%">0</div><p>к слежению за год</p></div>
+ <div class="card reveal"><div class="label">Пасмурный день</div><div class="big" data-count="38" data-pre="до +" data-suf="%">0</div><p>29 ноября, к слежению</p></div>
+ <div class="card dark reveal"><div class="label" style="color:rgba(255,255,255,.6)">Критическая мощность</div><div class="big" style="color:var(--sun)" data-count="1.1" data-suf=" Вт">0</div><p>слежение окупается при меньшем потреблении</p></div>
+</div>
+<div class="card reveal" style="margin-top:16px"><div class="top"><h3>Выработка по месяцам, Вт·ч</h3><span class="chip gray">PVGIS, моделирование</span></div><div class="chartbox" style="height:320px"><canvas id="cMon"></canvas></div>
+<p class="note">За год: неподвижная панель (юг, 50°) — 13 244 Вт·ч, слежение — 18 230 Вт·ч, адаптивный наклон — 18 326 Вт·ч. Снижение потребления электроники на 0,1 Вт даёт +3,3 % годовой выработки.</p></div>
+</section>
+
+<section><span class="eyebrow reveal"><i></i>Практическое применение</span><h2 class="reveal">Где это пригодится</h2>
+<p class="lead reveal">Везде, где доступ к электросети ограничен и важна каждая единица энергии.</p>
+<div class="grid g4" style="margin-top:26px"><div class="card pcard reveal"><figure class="ph " style=""><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Automatic_weather_station.JPG/1280px-Automatic_weather_station.JPG" data-orig="https://upload.wikimedia.org/wikipedia/commons/d/d0/Automatic_weather_station.JPG" alt="Автоматическая метеостанция" loading="lazy" onerror="if(this.dataset.orig&&this.src!==this.dataset.orig){this.src=this.dataset.orig}else{this.style.display='none'}"><figcaption><span>Автоматическая метеостанция</span></figcaption><a class="cr" href="https://commons.wikimedia.org/wiki/File:Automatic_weather_station.JPG" target="_blank" rel="noopener">фото: Wikimedia Commons</a></figure><div class="body"><span class="num">01</span><h3 style="margin-top:6px">Автономные метеостанции</h3><p>Работают годами вдали от сетей. Зимой много пасмурных дней и снег, именно там адаптивный наклон даёт выигрыш.</p></div></div><div class="card pcard reveal"><figure class="ph " style=""><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Solar_Panels_are_Installed_on_Glacier_Headquarters_%2851255212381%29.jpg/1280px-Solar_Panels_are_Installed_on_Glacier_Headquarters_%2851255212381%29.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/1/1b/Solar_Panels_are_Installed_on_Glacier_Headquarters_%2851255212381%29.jpg" alt="Горы, США" loading="lazy" onerror="if(this.dataset.orig&&this.src!==this.dataset.orig){this.src=this.dataset.orig}else{this.style.display='none'}"><figcaption><span>Горы, США</span></figcaption><a class="cr" href="https://commons.wikimedia.org/wiki/File:Solar_Panels_are_Installed_on_Glacier_Headquarters_%2851255212381%29.jpg" target="_blank" rel="noopener">фото: Wikimedia Commons</a></figure><div class="body"><span class="num">02</span><h3 style="margin-top:6px">Объекты в горах и заповедниках</h3><p>Кордоны, станции наблюдения, вышки связи. Каждый сэкономленный ватт-час продлевает работу без обслуживания.</p></div></div><div class="card pcard reveal"><figure class="ph " style=""><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Panneau_solaire_install%C3%A9_dans_une_maison%2C_dans_un_village_pr%C3%A8s_de_Mongo_au_Tchad.jpg/1280px-Panneau_solaire_install%C3%A9_dans_une_maison%2C_dans_un_village_pr%C3%A8s_de_Mongo_au_Tchad.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/7/7b/Panneau_solaire_install%C3%A9_dans_une_maison%2C_dans_un_village_pr%C3%A8s_de_Mongo_au_Tchad.jpg" alt="Сельский дом, Чад" loading="lazy" onerror="if(this.dataset.orig&&this.src!==this.dataset.orig){this.src=this.dataset.orig}else{this.style.display='none'}"><figcaption><span>Сельский дом, Чад</span></figcaption><a class="cr" href="https://commons.wikimedia.org/wiki/File:Panneau_solaire_install%C3%A9_dans_une_maison%2C_dans_un_village_pr%C3%A8s_de_Mongo_au_Tchad.jpg" target="_blank" rel="noopener">фото: Wikimedia Commons</a></figure><div class="body"><span class="num">03</span><h3 style="margin-top:6px">Дома и сёла без сети</h3><p>Больше энергии днём — дольше свет вечером, особенно зимой, когда день короткий.</p></div></div><div class="card pcard reveal"><figure class="ph " style=""><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Solar_panels_in_Ogiinuur.jpg/1280px-Solar_panels_in_Ogiinuur.jpg" data-orig="https://upload.wikimedia.org/wikipedia/commons/8/8d/Solar_panels_in_Ogiinuur.jpg" alt="Степь, Монголия" loading="lazy" onerror="if(this.dataset.orig&&this.src!==this.dataset.orig){this.src=this.dataset.orig}else{this.style.display='none'}"><figcaption><span>Степь, Монголия</span></figcaption><a class="cr" href="https://commons.wikimedia.org/wiki/File:Solar_panels_in_Ogiinuur.jpg" target="_blank" rel="noopener">фото: Wikimedia Commons</a></figure><div class="body"><span class="num">04</span><h3 style="margin-top:6px">Степь и пастбища</h3><p>Чабанские стоянки и фермы в степи: солнца много, а до ближайшей линии электропередачи далеко.</p></div></div></div>
+</div></section>
+
+<section><span class="eyebrow reveal"><i></i>Демонстрационный макет</span><h2 class="reveal">Идея в железе</h2>
+<div class="grid g3" style="margin-top:26px">
+ <div class="card reveal" style="padding:0"><img src="img/maket1.jpg" alt="Макет трекера" style="aspect-ratio:4/5;object-fit:cover;width:100%"></div>
+ <div class="card reveal" style="padding:0"><img src="img/maket2.jpg" alt="Панель макета" style="aspect-ratio:4/5;object-fit:cover;width:100%"></div>
+ <div class="card dark reveal"><span class="chip">Состав</span><ul class="list"><li>Микроконтроллер ESP32</li><li>2 сервопривода MG996R: азимут и наклон</li><li>Панель из 4 элементов, около 7,9 Вт</li><li>Точное время по NTP</li><li>Положение Солнца по формулам (1)–(7)</li></ul><p style="margin-top:16px">Макет сделан для наглядности. Численные результаты получены моделированием.</p></div>
+</div></section>
+</div>
+<footer>Научный проект «Математическая оптимизация энергетической эффективности фотоэлектрической установки с адаптивным слежением за Солнцем» · 2026–2027</footer>
+</div>
+<script src="lib/chart.js"></script><script src="js/solar.js"></script><script src="js/common.js"></script><script src="js/system.js"></script>
+</body></html>

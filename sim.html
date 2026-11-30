@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Симулятор — SunAdapt</title>
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div class="shell">
+<div class="pagebg"><nav class="nav"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="#FFC62B"/><g stroke="#0E1B2C" stroke-width="2.2" stroke-linecap="round"><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.4 6.4l2.8 2.8M22.8 22.8l2.8 2.8M6.4 25.6l2.8-2.8M22.8 9.2l2.8-2.8"/></g></svg>SunAdapt</a><div class="links"><a href="index.html">Главная</a><a href="index.html#about">О проекте</a><a href="index.html#planet">Планета</a><a href="model.html">Модель</a><a href="sim.html" class="cur">Симулятор</a><a href="system.html">Система</a></div><a class="btn sm" href="sim.html">Симулятор ↗</a><button class="burger" aria-label="Меню">☰</button></nav>
+<div class="page-head wrap"><span class="eyebrow"><i></i>Интерактивный симулятор</span><h1>Поверните панель сами</h1>
+<p class="lead">Выберите место, дату и время. Красная стрелка показывает направление на Солнце, синяя — куда смотрит панель. Сравните неподвижную панель и адаптивное управление.</p></div>
+</div>
+
+<div class="wrap" style="margin-top:24px">
+<div class="grid g12">
+ <div class="card" style="grid-column:span 4">
+  <div class="ctrls">
+   <div class="f"><span class="lab">Место</span><select id="place">
+    <option value="49.95,82.60,5">Усть-Каменогорск, Казахстан</option><option value="51.17,71.45,5">Астана, Казахстан</option><option value="43.24,76.89,5">Алматы, Казахстан</option>
+    <option value="55.75,37.62,3">Москва, Россия</option><option value="52.52,13.40,1">Берлин, Германия</option><option value="25.20,55.27,4">Дубай, ОАЭ</option>
+    <option value="1.35,103.82,8">Сингапур</option><option value="-33.87,151.21,10">Сидней, Австралия</option><option value="custom">Свои координаты…</option></select></div>
+   <div class="grid g2" style="gap:10px"><div class="f"><span class="lab">Широта φ</span><input type="number" id="lat" value="49.95" step="0.01"></div><div class="f"><span class="lab">Долгота λ</span><input type="number" id="lon" value="82.60" step="0.01"></div></div>
+   <div class="grid g2" style="gap:10px"><div class="f"><span class="lab">Дата</span><input type="date" id="date" value="2026-06-21"></div><div class="f"><span class="lab">Пояс UTC+</span><input type="number" id="tz" value="5" step="1"></div></div>
+   <div class="f"><span class="lab">Время <b id="timeV">12:00</b></span><input type="range" id="time" min="0" max="1439" value="720"></div>
+   <div class="row"><button class="btn sm" id="play">▶ Прогнать день</button><button class="btn sm ghost" id="now">Сейчас</button></div>
+   <div class="f"><span class="lab">Облачность <b id="cloudV">10 %</b></span><input type="range" id="cloud" min="0" max="100" value="10"></div>
+   <div class="row"><span class="lab" style="font-size:14px;font-weight:600;color:var(--ink2)">Земля</span><div class="seg" id="rhoSeg"><button class="on" data-r="0.2">трава 0,2</button><button data-r="0.6">снег 0,6</button></div></div>
+   <div style="height:1px;background:var(--line)"></div>
+   <div class="label">Неподвижная панель</div>
+   <div class="f"><span class="lab">Наклон β <b id="betaV">50°</b></span><input type="range" id="beta" min="0" max="90" value="50"></div>
+   <div class="f"><span class="lab">Азимут панели A_p <b id="apV">180° (юг)</b></span><input type="range" id="ap" min="0" max="359" value="180"></div>
+   <div class="row"><span class="lab" style="font-size:14px;font-weight:600;color:var(--ink2)">В 3D показать</span><div class="seg" id="modeSeg"><button data-m="fixed">неподвижную</button><button class="on" data-m="adapt">адаптивную</button></div></div>
+  </div>
+ </div>
+ <div style="grid-column:span 8;display:flex;flex-direction:column;gap:16px">
+  <div class="view3d card" style="padding:0;flex:1" id="view">
+   <div class="ov" style="left:16px;top:16px"><span class="pill"><i style="background:#E5484D"></i>Направление на Солнце</span><span class="pill"><i style="background:#2F7DE1"></i>Нормаль панели</span></div>
+   <div class="ov" style="right:16px;top:16px"><span class="pill dark" id="modeP">Адаптивный режим</span></div>
+   <div class="ov" style="left:16px;bottom:16px"><span class="pill">Угол падения θ: <span id="incP">—</span></span><span class="pill">Мощность: <span id="powP">—</span></span></div>
+   <div class="ov" style="right:16px;bottom:16px"><button class="btn sm ghost" id="reset">Сбросить вид</button></div>
+  </div>
+  <div class="grid g4">
+   <div class="card flat"><div class="label">Высота Солнца</div><div class="big" style="font-size:34px" id="rElev">—</div></div>
+   <div class="card flat"><div class="label">Азимут Солнца</div><div class="big" style="font-size:34px" id="rAz">—</div></div>
+   <div class="card flat"><div class="label">θ неподвижной</div><div class="big" style="font-size:34px" id="rIncF">—</div></div>
+   <div class="card flat"><div class="label">Наклон β′ адаптивной</div><div class="big" style="font-size:34px;color:var(--sky)" id="rBeta">—</div></div>
+  </div>
+ </div>
+</div>
+
+<div class="grid g3" style="margin-top:16px">
+ <div class="card sunc"><div class="label">Неподвижная панель сейчас</div><div class="big" id="pF">—</div><p>Мощность панели 7,9 Вт при текущем небе</p></div>
+ <div class="card"><div class="label">Постоянное слежение сейчас</div><div class="big" id="pT">—</div><p>Панель всегда смотрит прямо на Солнце</p></div>
+ <div class="card skyc"><div class="label">Адаптивное управление сейчас</div><div class="big" id="pA">—</div><p>Наклон β′ по формуле (13)</p></div>
+</div>
+
+<div class="grid g2" style="margin-top:16px">
+ <div class="card"><div class="top"><h3>Углы в течение дня</h3><span class="chip gray">формулы (1)–(8)</span></div><div class="chartbox"><canvas id="cAng"></canvas></div></div>
+ <div class="card"><div class="top"><h3>Мощность в течение дня</h3><span class="chip gray">формулы (9), (13)</span></div><div class="chartbox"><canvas id="cPow"></canvas></div></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+ <div class="grid g12" style="align-items:center">
+  <div style="grid-column:span 5"><h3>Энергия за день и чистая энергия</h3><p>Из энергии вычитаются затраты на питание электроники и на повороты. Трекер с постоянным слежением проверяет положение каждую минуту, адаптивный — раз в 10 минут и поворачивается, только если отклонение больше порога ε′.</p>
+   <div class="ctrls" style="margin-top:16px">
+    <div class="f"><span class="lab">Питание электроники P_ctrl <b id="pcV">0,10 Вт</b></span><input type="range" id="pc" min="0" max="100" value="10"></div>
+    <div class="f"><span class="lab">Энергия одного поворота E_m <b id="emV">1,0 Дж</b></span><input type="range" id="em" min="1" max="50" value="10"></div>
+    <div class="f"><span class="lab">Порог поворота ε′ <b id="epsV">2°</b></span><input type="range" id="eps" min="1" max="10" value="2"></div>
+   </div></div>
+  <div style="grid-column:span 7"><div class="chartbox" style="height:300px"><canvas id="cEn"></canvas></div><div class="live" id="enLive"></div></div>
+ </div>
+ <div class="disclaimer">Здесь поток считается по упрощённой модели ясного неба (формула Мейнела) с ручной облачностью. Это демонстрационная оценка, а не измерения. Результаты исследования (+37,7 %, +0,5 % за год) получены отдельно, по типичному метеорологическому году PVGIS для Восточного Казахстана.</div>
+</div>
+</div>
+<footer>Научный проект «Математическая оптимизация энергетической эффективности фотоэлектрической установки с адаптивным слежением за Солнцем» · 2026–2027</footer>
+</div>
+<script src="lib/three.min.js"></script><script src="lib/chart.js"></script><script src="js/solar.js"></script><script src="js/common.js"></script><script src="js/sim.js"></script>
+</body></html>
